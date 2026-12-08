@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Select All Checkbox UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-heading">
+      <h1>SELECT ALL CHECKBOX<br>UI UPGRADE</h1>
+      <p>HTML | CSS | JS</p>
+    </header>
+
+    <section class="comparison" aria-label="Checkbox UI comparison">
+      <div class="demo-column">
+        <h2>Basic Checkbox UI</h2>
+        <article class="checkbox-card basic-card" data-checkbox-group="basic">
+          <label class="select-all-row">
+            <input class="select-all" type="checkbox">
+            <span class="native-box" aria-hidden="true"></span>
+            <span>Select All</span>
+          </label>
+          <div class="separator"></div>
+          <div class="options">
+            <label class="option-row"><input type="checkbox" value="Design System"><span class="native-box"></span><span>Design System</span></label>
+            <label class="option-row"><input type="checkbox" value="UI Components"><span class="native-box"></span><span>UI Components</span></label>
+            <label class="option-row"><input type="checkbox" value="Documentation"><span class="native-box"></span><span>Documentation</span></label>
+            <label class="option-row"><input type="checkbox" value="Code Examples"><span class="native-box"></span><span>Code Examples</span></label>
+            <label class="option-row"><input type="checkbox" value="Assets"><span class="native-box"></span><span>Assets</span></label>
+            <label class="option-row"><input type="checkbox" value="Resources"><span class="native-box"></span><span>Resources</span></label>
+          </div>
+        </article>
+      </div>
+
+      <div class="demo-column">
+        <h2>Premium Checkbox UI</h2>
+        <article class="checkbox-card premium-card" data-checkbox-group="premium">
+          <label class="select-all-row">
+            <input class="select-all" type="checkbox">
+            <span class="custom-box" aria-hidden="true"></span>
+            <span class="select-label"><strong>Select All</strong><small class="selected-count">0 of 6 selected</small></span>
+          </label>
+          <div class="separator"></div>
+          <div class="options">
+            <label class="option-row"><input type="checkbox" value="Design System"><span class="custom-box"></span><span>Design System</span></label>
+            <label class="option-row"><input type="checkbox" value="UI Components"><span class="custom-box"></span><span>UI Components</span></label>
+            <label class="option-row"><input type="checkbox" value="Documentation"><span class="custom-box"></span><span>Documentation</span></label>
+            <label class="option-row"><input type="checkbox" value="Code Examples"><span class="custom-box"></span><span>Code Examples</span></label>
+            <label class="option-row"><input type="checkbox" value="Assets"><span class="custom-box"></span><span>Assets</span></label>
+            <label class="option-row"><input type="checkbox" value="Resources"><span class="custom-box"></span><span>Resources</span></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="code-preview" aria-label="Code excerpts">
+      <article class="code-window">
+        <div class="window-title"><i></i><i></i><i></i><span>HTML</span></div>
+        <pre><code>&lt;label class="select-all-row"&gt;
+  &lt;input class="select-all" type="checkbox"&gt;
+  &lt;span class="custom-box"&gt;&lt;/span&gt;
+  &lt;span class="select-label"&gt;
+    &lt;strong&gt;Select All&lt;/strong&gt;
+    &lt;small class="selected-count"&gt;
+      0 of 6 selected
+    &lt;/small&gt;
+  &lt;/span&gt;
+&lt;/label&gt;
+
+&lt;label class="option-row"&gt;
+  &lt;input type="checkbox" value="Design System"&gt;
+  &lt;span class="custom-box"&gt;&lt;/span&gt;
+  &lt;span&gt;Design System&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+        <div class="code-title">JavaScript</div>
+        <pre><code>const selected =
+  items.filter(item =&gt; item.checked).length;
+
+all.classList.toggle(
+  "indeterminate",
+  selected &gt; 0 &amp;&amp; selected &lt; items.length
+);</code></pre>
+      </article>
+      <article class="code-window">
+        <div class="window-title"><i></i><i></i><i></i><span>CSS</span></div>
+        <pre><code>.custom-box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #3457D5;
+  border-radius: 6px;
+}
+
+.premium-card input:checked + .custom-box::after {
+  animation: checked-box 125ms 250ms forwards;
+}
+
+@keyframes checked-box {
+  0% {
+    width: 0; height: 0;
+    transform: translate(0,0) rotate(45deg);
+  }
+  33% {
+    width: 6px; height: 0;
+    transform: translate(0,0) rotate(45deg);
+  }
+  100% {
+    width: 6px; height: 11px;
+    transform: translate(0,-8px) rotate(45deg);
+  }
+}</code></pre>
+      </article>
+    </section>
+    <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
